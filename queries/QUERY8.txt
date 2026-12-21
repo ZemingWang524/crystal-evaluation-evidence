@@ -1,0 +1,3 @@
+TITLE-ABS-KEY((crystal* OR crystalline OR "crystal structure*" OR "crystal graph*" OR "inorganic crystal*" OR "solid-state material*" OR "Materials Project" OR Matbench)
+AND ("out-of-distribution" OR "distribution shift*" OR OOD OR extrapolat* OR "domain shift" OR "domain adaptation" OR "leave-one-composition-out")
+AND ("property prediction" OR "formation energy" OR "band gap" OR stability OR "crystal property" OR "materials property" OR "graph neural network*" OR GNN))

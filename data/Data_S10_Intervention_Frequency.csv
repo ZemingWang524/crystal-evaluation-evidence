@@ -1,0 +1,7 @@
+﻿method_family,final_tier_column,strict_count,scope_qualified_count,accepted_count,denominator,method_definition
+Unlabeled target adaptation,uda_tier,2,0,2,494,Uses unlabeled target-domain covariates for an executed alignment method
+Labeled checkpoint fine-tuning,finetune_tier,59,27,86,494,Updates a pretrained checkpoint using labeled target data
+Active label acquisition,acquisition_tier,28,9,37,494,"Uses adaptive labeling or sampling, including separately identified retrospective selection"
+Other labeled transfer,labeled_transfer_tier,7,9,16,494,Supervised transfer without the checkpoint-fine-tuning mechanism
+Cross-fidelity transfer,cross_fidelity_tier,9,4,13,494,"Learns across reference fidelities, including delta correction to a lower-fidelity physical model"
+Pretraining + downstream learning,pretraining_downstream_tier,5,18,23,494,"Transfers representations, distilled knowledge, or pretrained parameters to a downstream task"

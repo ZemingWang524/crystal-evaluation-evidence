@@ -1,0 +1,3 @@
+TS=(((crystal* OR crystalline OR "inorganic material*" OR "crystal structure*" OR "Materials Project")
+AND ("property prediction" OR "materials property" OR "crystal property" OR "formation energy" OR bandgap OR "band gap" OR elastic* OR "bulk modulus" OR stability)
+AND ("graph neural network*" OR GNN OR "crystal graph*" OR "geometric graph*" OR "graph learning")))

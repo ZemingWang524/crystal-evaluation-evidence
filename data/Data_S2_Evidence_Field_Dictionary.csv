@@ -1,0 +1,42 @@
+﻿column,field_kind,description,allowed_values_or_rule
+si_index,metadata,Fixed index (1-494) matching SI full bibliography and matrix,Free text; blank where unavailable
+record_id,metadata,Stable internal study identifier,Free text; blank where unavailable
+title,metadata,Publication title,Free text; blank where unavailable
+doi,metadata,Digital object identifier where available,Free text; blank where unavailable
+publication_url,metadata,DOI resolver or official publication URL,Free text; blank where unavailable
+primary_domain,metadata,Exclusive dominant study-emphasis group label,Free text; blank where unavailable
+status_01_random_explicit,coded_state,Random train/validation/test allocation is explicitly stated,reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_02_CV_explicit,coded_state,Explicit cross-validation or equivalent fold-based testing,reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_03_holdout_unspecified,coded_state,Holdout exists but splitting mechanism not explicitly established; this field is a reading status,reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_04_chemical_formula_group_independence,coded_state,"Chemical, elemental, formula, or family-grouped independent test",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_05_structural_cell_challenge,coded_state,"Challenge using structural prototypes, crystal systems, structure classes, or cell sizes",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_06_property_tail_test,coded_state,Explicitly tested sparse/extreme regions of the target property,reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_07_temporal_prospective_test,coded_state,"Temporal database version, trajectory, or prospective evaluation, subtype retained",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_08_condition_perturbation_test,coded_state,"Controlled physical conditions, distortions, dynamics, or perturbations",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_09_external_new_domain_test,coded_state,Externally sourced or genuinely new distribution tests,reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_10_target_adaptation_active_learning,coded_state,"Reported target-domain adaptation, active learning, or additional label acquisition",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_11_uncertainty_risk_scoring,coded_state,"Uncertainty or risk scoring, ranking, or detection evaluation",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_12_prediction_interval_calibration,coded_state,"Prediction intervals, coverage assessment, or calibration diagnostics",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_13_new_physical_calculation,coded_state,New physical calculations or simulated labels with identifiable role,reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+status_14_new_experiment,coded_state,"New physical experiments such as synthesis, characterization, functionality",reported_in_scope | partial_report | not_explicitly_reported | cross_task_or_no_test
+random_or_cv,derived_binary,Paper-level union of explicitly reported in-scope component fields,1 if any of status_01_random_explicit;status_02_CV_explicit is reported_in_scope; else 0
+chemistry_or_structure,derived_binary,Paper-level union of explicitly reported in-scope component fields,1 if any of status_04_chemical_formula_group_independence;status_05_structural_cell_challenge is reported_in_scope; else 0
+target_tail_or_time,derived_binary,Paper-level union of explicitly reported in-scope component fields,1 if any of status_06_property_tail_test;status_07_temporal_prospective_test is reported_in_scope; else 0
+perturbation_or_external,derived_binary,Paper-level union of explicitly reported in-scope component fields,1 if any of status_08_condition_perturbation_test;status_09_external_new_domain_test is reported_in_scope; else 0
+adaptation_or_active_learning,derived_binary,Paper-level union of explicitly reported in-scope component fields,1 if any of status_10_target_adaptation_active_learning is reported_in_scope; else 0
+risk_or_calibration,derived_binary,Paper-level union of explicitly reported in-scope component fields,1 if any of status_11_uncertainty_risk_scoring;status_12_prediction_interval_calibration is reported_in_scope; else 0
+new_calculation_or_experiment,derived_binary,Paper-level union of explicitly reported in-scope component fields,1 if any of status_13_new_physical_calculation;status_14_new_experiment is reported_in_scope; else 0
+domain_code,metadata,Machine-readable primary-domain identifier,Free text; blank where unavailable
+material_system_tags,metadata,Author/material scope tags (nonexclusive; contextual),Free text; blank where unavailable
+study_contribution_tags,metadata,Brief study contribution descriptors,Free text; blank where unavailable
+reporting_scope,metadata,Quantitative corpus inclusion designation,Free text; blank where unavailable
+scope_note,metadata,Boundary or eligibility note when applicable,Free text; blank where unavailable
+uda_tier,intervention method,Uses unlabeled target-domain covariates for an executed alignment method,strict; scoped; none (final S8 assignment)
+finetune_tier,intervention method,Updates a pretrained checkpoint using labeled target data,strict; scoped; none (final S8 assignment)
+acquisition_tier,intervention method,"Uses adaptive labeling or sampling, including separately identified retrospective selection",strict; scoped; none (final S8 assignment)
+labeled_transfer_tier,intervention method,Supervised transfer without the checkpoint-fine-tuning mechanism,strict; scoped; none (final S8 assignment)
+cross_fidelity_tier,intervention method,"Learns across reference fidelities, including delta correction to a lower-fidelity physical model",strict; scoped; none (final S8 assignment)
+pretraining_downstream_tier,intervention method,"Transfers representations, distilled knowledge, or pretrained parameters to a downstream task",strict; scoped; none (final S8 assignment)
+reported_method_status,intervention source,Published-method status for the evaluated task.,Descriptive source-evidence category; not an outcome effect size
+target_label_selection_protocol,intervention source,Notes on nonstandard label-selection protocol or source-target information flow.,Blank unless study-specific distinction is necessary
+MAE_reduction_percent,method contrast,Relative reduction for same-model source versus adaptation pairs in Data S11.,Blank for cross-model or cross-algorithm comparisons
